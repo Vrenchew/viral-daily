@@ -1,0 +1,473 @@
+{
+ "date": "2026-12-15",
+ "updated": "2026-12-15 22:30 MYT",
+ "headline": "本周主线：时间对比格式（成长、蜕变、慢动作回顾）全面起飞",
+ "headline_en": "This week's thread: time-contrast formats (growing up, glow-ups, slow-mo) are taking off",
+ "doc_url": "https://claude.ai/artifact/15nbdicn3rrrVogVXuuRuG",
+ "top3": [
+  {
+   "t": "《Avengers: Doomsday》12 月 17 日在马来西亚上映",
+   "d": "推商场、F&B、影院周边零售做倒数 / 观影前后 Reels（只借时刻，不用角色与片段）。",
+   "src": "https://www.gsc.com.my/movie/avengers-doomsday"
+  },
+  {
+   "t": "年终成长 / 蜕变格式起飞",
+   "d": "\"Losing our baby faces together\" 一周创作者 +9075%；最适合给客户做品牌 2026 回顾。",
+   "src": "https://virlo.ai/trends"
+  },
+  {
+   "t": "MR D.I.Y. 圣诞微电影破 300 万播放",
+   "d": "产品当剧情道具的家庭短片，可直接套用到 CNY 2027 提案。",
+   "src": "https://www.marketing-interactive.com/mr-d-i-y-finds-the-real-gift-of-christmas-in-family-time-and-a-yellow-bag"
+  }
+ ],
+ "trends": [
+  {
+   "id": "baby-faces",
+   "name": "Losing our baby faces together",
+   "stage": "Fresh",
+   "creators": 367,
+   "wow": 9075,
+   "format": "照片 / 视频蒙太奇，展示一群人多年来的变化，配怀旧音乐。",
+   "why": "年末怀旧 + 用旧素材零拍摄门槛 + 适合 tag 朋友。",
+   "how": "老字号 / 家族企业\"我们一起长大\"：第一家店到今天、老员工新旧合照。",
+   "fit": "老字号餐饮、家族企业、学校、诊所、婚礼摄影",
+   "src": "https://virlo.ai/trends/losing-our-baby-faces-together",
+   "videos": [
+    {
+     "handle": "andy.and.michelle",
+     "views": "2.3M",
+     "kind": "video",
+     "id": "7717388287698144525"
+    },
+    {
+     "handle": "thecordlefamily",
+     "views": "1.4M",
+     "kind": "photo",
+     "id": "7718624718953155854"
+    },
+    {
+     "handle": "sierrashaebutler",
+     "views": "1M",
+     "kind": "video",
+     "id": "7717066102689287437"
+    }
+   ]
+  },
+  {
+   "id": "panem",
+   "name": "Panem today, Panem tomorrow, Panem forever",
+   "stage": "Fresh",
+   "creators": 300,
+   "wow": 4186,
+   "format": "对嘴《饥饿游戏》台词，表现被迫死守某样东西或勉强撑住。",
+   "why": "搭上电影热度 + 打工人自嘲 + 一句台词套任何场景。",
+   "how": "员工号自嘲：\"年底最后一周的客服\"\"圣诞档面包师\"。只用平台内声音。",
+   "fit": "零售、F&B、物流、客服型服务业",
+   "src": "https://virlo.ai/trends/panem-today-panem-tomorrow-panem-forever",
+   "videos": [
+    {
+     "handle": "holly.o12",
+     "views": "3M",
+     "kind": "video",
+     "id": "7716733367659646226"
+    },
+    {
+     "handle": "cassiesbooktok",
+     "views": "976K",
+     "kind": "video",
+     "id": "7716720434418289938"
+    },
+    {
+     "handle": "gabriellarongstad",
+     "views": "681K",
+     "kind": "video",
+     "id": "7716764873476148510"
+    }
+   ]
+  },
+  {
+   "id": "recognize-me",
+   "name": "Tell me baby do you recognize me (glow-up)",
+   "stage": "Fresh",
+   "creators": 254,
+   "wow": null,
+   "format": "一组照片或视频展示随时间的变化，配固定音频。本周新出现。",
+   "why": "前后对比是最稳的钩子，年末大家都想晒变化。",
+   "how": "空间 / 产品 / 客户的 2026 蜕变：装修前后、门店改造、logo 演变。",
+   "fit": "装修设计、医美、健身、美发、房地产",
+   "src": "https://virlo.ai/trends/tell-me-baby-do-you-recognize-me-glow",
+   "videos": [
+    {
+     "handle": "thejimmyjensen",
+     "views": "1.5M",
+     "kind": "photo",
+     "id": "7717870999244426510"
+    },
+    {
+     "handle": "emilyhessey_",
+     "views": "1.2M",
+     "kind": "photo",
+     "id": "7718489389315280150"
+    },
+    {
+     "handle": "redvelvetcake77",
+     "views": "395K",
+     "kind": "photo",
+     "id": "7718431737386142998"
+    }
+   ]
+  },
+  {
+   "id": "avril-slowmo",
+   "name": "Avril Lavigne \"I'm With You\" slow motion",
+   "stage": "Rising",
+   "creators": 172,
+   "wow": 149,
+   "format": "在公共场所走动，镜头绕人慢动作旋转，常配混乱瞬间。",
+   "why": "电影感运镜 + 深情音乐配混乱场面的反差 + 2000 年代怀旧。",
+   "how": "用稳定器做流畅环绕慢动作：商场人潮、婚礼混乱瞬间、开业剪彩。比素人版更精致就是卖点。",
+   "fit": "商场、婚礼、活动公司、餐厅",
+   "src": "https://virlo.ai/trends/avril-lavigne-im-with-you-slow-motion",
+   "videos": [
+    {
+     "handle": "ryleearnold",
+     "views": "13.1M",
+     "kind": "video",
+     "id": "7715933544748567838"
+    },
+    {
+     "handle": "captaintoddb",
+     "views": "11.7M",
+     "kind": "video",
+     "id": "7715528905448361223"
+    },
+    {
+     "handle": "lauramarano",
+     "views": "3.2M",
+     "kind": "video",
+     "id": "7716635628200299807"
+    }
+   ]
+  },
+  {
+   "id": "chanel-driver",
+   "name": "Driver take me to Chanel",
+   "stage": "Fresh",
+   "creators": 56,
+   "wow": 1300,
+   "format": "坐车时对嘴\"司机带我去 Chanel\"，以反讽或搞笑方式呈现。",
+   "why": "一句台词 + 车内场景 = 极低门槛；反差搞笑。",
+   "how": "\"Driver take me to [客户门店]\"，车门一开直接切到门店 / 产品。",
+   "fit": "零售、餐厅、美容院、汽车租赁",
+   "src": "https://virlo.ai/trends/driver-take-me-to-chanel",
+   "videos": [
+    {
+     "handle": "pholo049",
+     "views": "2.9M",
+     "kind": "video",
+     "id": "7718367711964712205"
+    },
+    {
+     "handle": "eythanyeoh",
+     "views": "2.2M",
+     "kind": "video",
+     "id": "7718624536916249857"
+    },
+    {
+     "handle": "vexlorefx1",
+     "views": "1.7M",
+     "kind": "video",
+     "id": "7717295586491321631"
+    }
+   ]
+  },
+  {
+   "id": "elf",
+   "name": "Elf on the Shelf proof and ideas",
+   "stage": "Fresh",
+   "creators": 41,
+   "wow": 11,
+   "format": "精灵玩偶\"偷偷移动\"的证据视频或节日布置点子。",
+   "why": "圣诞季亲子内容 + 恶作剧悬念。",
+   "how": "门店吉祥物 / 产品\"半夜自己动\"系列，圣诞前每天一集。",
+   "fit": "玩具、亲子零售、商场、咖啡店",
+   "src": "https://virlo.ai/trends/elf-on-the-shelf-proof-and-ideas",
+   "videos": [
+    {
+     "handle": "itscarissafit",
+     "views": "21.4M",
+     "kind": "video",
+     "id": "7714554072514219294"
+    },
+    {
+     "handle": "yuliia.antoniuk1",
+     "views": "19.8M",
+     "kind": "video",
+     "id": "7715924919464299807"
+    },
+    {
+     "handle": "the_solodad",
+     "views": "10.7M",
+     "kind": "video",
+     "id": "7715912853718420767"
+    }
+   ]
+  },
+  {
+   "id": "couple-montage",
+   "name": "My moon my man couple montage",
+   "stage": "Fading",
+   "creators": 85,
+   "wow": -62,
+   "format": "情侣浪漫 / 唯美片段配歌，常带歌词字幕。",
+   "why": "已过高峰，只适合参考剪辑节奏。",
+   "how": "婚礼精华片可借节奏，但不建议新开题。",
+   "fit": "婚礼摄影",
+   "src": "https://virlo.ai/trends/my-moon-my-man-couple-montage",
+   "videos": [
+    {
+     "handle": "user.m3l3",
+     "views": "23.4M",
+     "kind": "video",
+     "id": "7707940998030069025"
+    },
+    {
+     "handle": "montanaandryan",
+     "views": "366.7K",
+     "kind": "video",
+     "id": "7718918894844382477"
+    }
+   ]
+  },
+  {
+   "id": "wearing-styling",
+   "name": "Wearing vs Styling outfit",
+   "stage": "Fading",
+   "creators": 18,
+   "wow": -85,
+   "format": "基础穿搭标\"Wearing\"，卡点切到搭配版\"Styling\"。",
+   "why": "已退潮。",
+   "how": "不建议新开题。",
+   "fit": "服饰",
+   "src": "https://virlo.ai/trends/wearing-vs-styling-outfit",
+   "videos": [
+    {
+     "handle": "neafeas",
+     "views": "1.8M",
+     "kind": "video",
+     "id": "7714723745125977345"
+    }
+   ]
+  }
+ ],
+ "others": [
+  {
+   "cat": "新闻 News",
+   "t": "Avengers: Doomsday 17 日上映；KL Tower 12–16 日倒数投影",
+   "src": "https://www.businesstoday.com.my/2026/12/04/avengers-doomsday-comes-to-kl-with-light-show/"
+  },
+  {
+   "cat": "新闻 News",
+   "t": "马来西亚首届 HYROX 在 MITEC 落幕（预计 17,000 人）",
+   "src": "https://www.bernama.com/en/news.php?id=2642138"
+  },
+  {
+   "cat": "新闻 News",
+   "t": "北美周末票房：Zero A.D. 登顶，Hunger Games 前传第二",
+   "src": "https://seat42f.com/zero-ad-weekend-box-office-december-13-2026/"
+  },
+  {
+   "cat": "广告 Ads",
+   "t": "MR D.I.Y. 圣诞微电影（300 万+ 播放）",
+   "src": "https://www.marketing-interactive.com/mr-d-i-y-finds-the-real-gift-of-christmas-in-family-time-and-a-yellow-bag"
+  },
+  {
+   "cat": "广告 Ads",
+   "t": "ixigo × Jackie Shroff AI 分身 4 支短片；Nexus Select Malls 6 集创作者系列",
+   "src": "https://www.campaignindia.in/latest/new-campaigns"
+  },
+  {
+   "cat": "广告 Ads",
+   "t": "Spotify Wrapped 2026：Audio Twin 与 Wrapped Party",
+   "src": "https://www.axios.com/2026/12/02/spotify-wrapped-2026-bad-bunny"
+  },
+  {
+   "cat": "热搜 Trending",
+   "t": "Google Year in Search 2026 马来西亚榜单",
+   "src": "https://blog.google/intl/en-my/products/explore-get-answers/year-in-search-2026-what-malaysians-searched-celebrated-and-asked-ai-this-year/"
+  },
+  {
+   "cat": "热搜 Trending",
+   "t": "SPM 12 月 17 日结束；学校假期到 31 日，2027 年 1 月 4 日开学",
+   "src": "https://studymalaysia.com/education/top-stories/cuti-sekolah-disember-2026"
+  }
+ ],
+ "instagram": {
+  "source_note": "数据：Virlo Instagram 热门声音页（12 月 15 日）、ScrollSonar 本周热门 Reels（12 月 14 日）、New Engen Instagram 趋势（12 月 11 日）",
+  "trends": [
+   {
+    "id": "ig-hot-cocoa",
+    "name": "Hot Cocoa Swing（Peaceful Reveries）",
+    "stage": "Rising",
+    "metric": "55 条新 Reels / 7 天",
+    "format": "冬日、圣诞氛围的慢节奏 B-roll 配这首轻爵士。",
+    "why": "不抢戏的节日背景音乐，适合产品与空间氛围片。",
+    "how": "咖啡店、酒店大堂、门店圣诞布置的 15 秒氛围片；不用说话，只靠画面。",
+    "fit": "咖啡店、酒店、餐厅、零售门店",
+    "src": "https://virlo.ai/data/trending-songs-on-instagram",
+    "videos": [
+     {
+      "handle": "",
+      "views": "291.6K",
+      "code": "Dg1ATlhS0HV"
+     },
+     {
+      "handle": "",
+      "views": "222.7K",
+      "code": "DgtNbh_Bqod"
+     },
+     {
+      "handle": "",
+      "views": "188.8K",
+      "code": "Dg5NEBgIxjT"
+     }
+    ]
+   },
+   {
+    "id": "ig-december-magic",
+    "name": "December Magic（Peaceful Reveries）",
+    "stage": "Rising",
+    "metric": "47 条新 Reels / 7 天",
+    "format": "十二月氛围蒙太奇，配温暖钢琴音乐。",
+    "why": "年末情绪 + 高收藏率的\"氛围感\"内容。",
+    "how": "品牌 12 月幕后花絮蒙太奇、团队年终合照串剪。",
+    "fit": "任何品牌账号、活动公司、婚礼摄影",
+    "src": "https://virlo.ai/data/trending-songs-on-instagram",
+    "videos": [
+     {
+      "handle": "socialsami",
+      "views": "1.6M",
+      "code": "DgkxSWTRRl8"
+     }
+    ]
+   },
+   {
+    "id": "ig-last-christmas",
+    "name": "Last Christmas（Wham!）",
+    "stage": "Rising",
+    "metric": "33 条新 Reels / 7 天",
+    "format": "经典圣诞歌配反差或搞笑场景，New Engen 列出\"把日常声音变成节日歌\"的玩法。",
+    "why": "人人熟悉的旋律 + 反差钩子。",
+    "how": "\"我的咖啡机今早声音怪怪的\"式：把门店里的日常声音剪成节奏，最后接上圣诞歌。",
+    "fit": "咖啡店、汽车维修、工厂、F&B",
+    "src": "https://virlo.ai/data/trending-songs-on-instagram",
+    "videos": [
+     {
+      "handle": "",
+      "views": "7M",
+      "code": "DRZtWvgDlZq"
+     },
+     {
+      "handle": "",
+      "views": "4.4M",
+      "code": "DgePPRzp8gX"
+     },
+     {
+      "handle": "",
+      "views": "3.3M",
+      "code": "Dg40fpbsAyd"
+     }
+    ]
+   },
+   {
+    "id": "ig-snowman",
+    "name": "Snowman（Sia）",
+    "stage": "Rising",
+    "metric": "31 条新 Reels / 7 天",
+    "format": "慢版情感圣诞歌，多用于家庭、情侣、宠物温情片段。",
+    "why": "每年 12 月回归的情绪声音；示例为累计播放量很高的旧 Reels。",
+    "how": "客户的\"温情一刻\"短片：员工与家人、宠物店的宠物、老顾客故事。",
+    "fit": "宠物店、保险、银行、医疗",
+    "src": "https://virlo.ai/data/trending-songs-on-instagram",
+    "videos": [
+     {
+      "handle": "",
+      "views": "95.4M",
+      "code": "DSQ3HOTDPK5"
+     },
+     {
+      "handle": "",
+      "views": "82.1M",
+      "code": "DUrb93BDaHf"
+     },
+     {
+      "handle": "",
+      "views": "26.4M",
+      "code": "DbVhGZ5tr5f"
+     }
+    ]
+   },
+   {
+    "id": "ig-top-week",
+    "name": "本周最高播放 Reels（新闻 / 体育）",
+    "stage": "Fresh",
+    "metric": "ScrollSonar 本周榜",
+    "format": "名人生日致敬与体育高光时刻，发布不到 2 天播放破百万。",
+    "why": "时效性 + 情绪（怀旧、胜利）；互动率约 8.5–11%。",
+    "how": "借\"致敬 / 里程碑\"结构：给客户做\"开业 X 周年致敬\"或\"老员工里程碑\"短片。",
+    "fit": "媒体、体育品牌、老字号",
+    "src": "https://scrollsonar.com/trends/instagram-reels",
+    "videos": [
+     {
+      "handle": "dailymail",
+      "views": "2.8M",
+      "code": "Dg5U9hpsV_2"
+     },
+     {
+      "handle": "ohiostatefb",
+      "views": "1.4M",
+      "code": "Dg3siYXxJwg"
+     },
+     {
+      "handle": "broadway.4me",
+      "views": "166.4K",
+      "code": "Dg5Y9PoBuhh"
+     }
+    ]
+   }
+  ],
+  "formats": [
+   {
+    "name": "Kung Fu Fighting Bottle Stack",
+    "num": "16.4 万条 Reels",
+    "how": "踢掉叠起来的瓶子，配《Kung Fu Fighting》。可给健身房、饮料品牌拍。"
+   },
+   {
+    "name": "I Feel Like I Haven't Done Much This Year",
+    "num": "15.4 万条 Reels",
+    "how": "按月份串剪一年片段，配 Harry Styles《Coming Up Roses》。最适合客户年终回顾。"
+   },
+   {
+    "name": "I'm With You Slow-Motion Moment",
+    "num": "7.5 万条 Reels",
+    "how": "与 TikTok 同一个慢动作格式，两边可共用一条素材。"
+   },
+   {
+    "name": "Where Did All Your Money Go",
+    "num": "8 千条 Reels",
+    "how": "银行卡按节拍逐一\"嘀\"过每件产品。零售、电商最合适。"
+   },
+   {
+    "name": "Please Stop Asking Santa",
+    "num": "未公开",
+    "how": "上班画面配一句\"职业炫耀\"字幕，员工号轻松上手。"
+   },
+   {
+    "name": "A Study I Just Made Up",
+    "num": "未公开",
+    "how": "产品画面配一句自编的夸张\"研究数据\"，幽默夸顾客。"
+   }
+  ]
+ }
+}

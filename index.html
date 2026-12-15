@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爆款日报看板 Viral Daily Dashboard</title>
+<meta name="claude:search" content="A daily viral-reels review dashboard for a video production team. Each trending TikTok format is a card with its growth, why it works, how to shoot it for clients, and example videos to play or open. Filters for fresh, rising and fading trends, plus a shortlist you can mark while reviewing. Similar to a trend tracker or swipe file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5a6670,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7cc0de);--panel:light-dark(#e3ecf0,#18252c);--line:light-dark(#cfd9de,#2a3a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--slate)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!--PLAYER_DATA-->
+</head>
+<body>
+<style>
+.top{border-top:8px solid var(--red);padding:22px 0 26px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;border-radius:0 0 6px 6px;margin-top:-22px}
+.top h1{font-size:clamp(30px,5vw,50px);margin:14px 0 8px;max-width:22ch}
+.sub{color:var(--mute);max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:20px}
+.kpi{background:var(--bg);padding:14px 16px}.kpi b{display:block;font:600 34px/1 "Source Serif 4",serif}.kpi span{font-size:14px;color:var(--mute)}
+.note{background:var(--panel);border-radius:10px;padding:12px 16px;margin-top:18px;font-size:15px}
+</style>
+<header class="top"><div class="wrap">
+<span class="tab">爆款日报 Viral Daily</span>
+<h1 id="hl">载入中…</h1>
+<p class="sub" id="hl2"></p>
+<div class="meta"><span id="upd"></span><a id="doc" href="#">打开今日完整日报（Docs）</a><span>数据：Virlo、ScrollSonar、New Engen 公开趋势页</span></div>
+<div class="kpis" id="kpis"></div>
+<p class="note" id="mode"></p>
+</div></header>
+
+<style>
+.top3{background:var(--panel);padding:22px 0}
+.top3 ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:12px 0 0;padding:0;list-style:none;counter-reset:n}
+.top3 li{counter-increment:n;border-top:2px solid var(--ink);padding-top:10px}
+.top3 li::before{content:counter(n);font:600 28px/1 "Source Serif 4",serif;color:var(--red);margin-right:8px}
+.top3 h3{display:inline;font-size:19px}.top3 p{margin:6px 0 0;font-size:15px}
+</style>
+<section class="top3"><div class="wrap"><h2>今日 3 大重点</h2><ol id="top3"></ol></div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar .grow{flex:1}
+.plat{display:flex;gap:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.plat button{border:0;border-radius:0;font-weight:700;min-width:120px}.plat button[aria-selected=true]{background:var(--red);color:#fff}
+.fmts{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px}.fmts li{border-top:1px solid var(--line);padding-top:8px;font-size:15px}.fmts b{display:block}.fmts span{color:var(--red);font-weight:700;font-size:14px}
+.v .stage.ig{aspect-ratio:9/17}
+</style>
+<nav class="bar"><div class="wrap" id="filters"></div></nav>
+
+<style>
+.grid{display:grid;gap:28px;padding:26px 0 40px}
+.card{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+@media(max-width:860px){.card{grid-template-columns:minmax(0,1fr)}}
+.card h3{font-size:clamp(22px,3vw,30px)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;margin-right:6px}
+.Fresh{background:var(--red);color:#fff}.Rising{background:var(--slate);color:#fff}.Fading{background:var(--panel);color:var(--mute)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:14px;color:var(--mute)}.stats b{color:var(--ink);font-size:18px}
+.wow{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin:4px 0 12px}.wow i{display:block;height:100%}
+dl{margin:0;font-size:15px}dt{font-weight:700;margin-top:8px}dd{margin:2px 0 0}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;align-content:start}
+.v{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.v .stage{aspect-ratio:9/16;background:linear-gradient(160deg,var(--panel),var(--bg));display:grid;place-items:center;position:relative}
+.v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v .play{width:72px;height:72px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:26px}
+.v .info{padding:10px 12px;font-size:14px;display:grid;gap:6px}
+.v .info b{font-size:16px}
+.v .row{display:flex;gap:6px;flex-wrap:wrap}
+.v .row a,.v .row button{flex:1;min-height:40px;display:grid;place-items:center;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.v .row .on{background:var(--slate);color:#fff;border-color:var(--slate)}
+.src{font-size:14px;margin-top:10px;display:inline-block}
+</style>
+<main class="wrap"><div class="grid" id="cards"></div></main>
+
+<style>
+.more{background:var(--panel);padding:26px 0 40px}
+.more ul{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 24px}
+.more li{border-top:1px solid var(--line);padding-top:8px;font-size:15px}.more li span{display:block;font-size:13px;color:var(--mute)}
+footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
+</style>
+<section class="more"><div class="wrap"><h2>新闻、广告与热搜 · 来源</h2><ul id="others"></ul></div></section>
+<footer class="wrap">视频均为原作者在 TikTok / Instagram 上的公开内容，只链接或用 TikTok 官方播放器播放，不下载、不转载。每天马来西亚时间早上约 9:50 自动更新。</footer>
+
+<script>
+{
+const PLAYER=!!window.__PLAYER__;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=(h,k,id)=>`https://www.tiktok.com/@${encodeURIComponent(h)}/${k==='photo'?'photo':'video'}/${id}`;
+let D,filter='all',saved={},plat=location.hash==='#instagram'?'ig':'tt';
+addEventListener('hashchange',()=>{plat=location.hash==='#instagram'?'ig':'tt';filter='all';render()});
+try{saved=JSON.parse(localStorage.getItem('vd-saved')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('vd-saved',JSON.stringify(saved))}catch(e){}};
+
+function head(){
+  document.getElementById('hl').textContent=D.headline;
+  document.getElementById('hl2').textContent=D.headline_en;
+  document.getElementById('upd').textContent='更新于 '+D.updated;
+  document.getElementById('doc').href=D.doc_url||'#';
+  const t=D.trends,fresh=t.filter(x=>x.stage==='Fresh').length,fad=t.filter(x=>x.stage==='Fading').length,vids=t.reduce((a,x)=>a+x.videos.length,0)+((D.instagram||{}).trends||[]).reduce((a,x)=>a+x.videos.length,0);
+  document.getElementById('kpis').innerHTML=[[t.length+(((D.instagram||{}).trends||[]).length),'追踪中的格式（TikTok + IG）'],[fresh,'本周新起 Fresh'],[fad,'退潮 Fading'],[vids,'可审看视频']].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+  document.getElementById('mode').textContent=PLAYER?'播放器模式：每条视频都已载入 TikTok / Instagram 官方播放器，点画面上的 ▶ 播放；上方可切换 TikTok 与 Instagram。':'Claude 页面会拦截 TikTok 和 Instagram 的播放器，所以在这里 ▶ 只能跳转到原视频。要在页面内直接播放，请用放在一般网站上的播放器版（见对话说明）。';
+  document.getElementById('top3').innerHTML=D.top3.map(x=>`<li><h3>${esc(x.t)}</h3><p>${esc(x.d)} <a href="${esc(x.src)}">来源</a></p></li>`).join('');
+  document.getElementById('others').innerHTML=D.others.map(x=>`<li><span>${esc(x.cat)}</span><a href="${esc(x.src)}">${esc(x.t)}</a></li>`).join('');
+}
+function bars(){
+  const opts=[['all','全部'],['Fresh','新起 Fresh'],['Rising','上升 Rising'],['Fading','退潮 Fading'],['saved','已收藏']];
+  document.getElementById('filters').innerHTML=`<div class="plat" role="tablist"><button role="tab" data-p="tt" aria-selected="${plat==='tt'}">TikTok</button><button role="tab" data-p="ig" aria-selected="${plat==='ig'}">Instagram</button></div>`+opts.map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')+'<span class="grow"></span><span id="cnt" style="font-size:14px;color:var(--mute)"></span>';
+}
+function cards(){
+  const IG=plat==='ig',list=IG?((D.instagram||{}).trends||[]):D.trends;const max=Math.max(...list.map(t=>Math.abs(t.wow||0)),1);
+  let n=0;
+  const html=list.filter(t=>filter==='all'||t.stage===filter||(filter==='saved'&&t.videos.some(v=>saved[v.id]))).map(t=>{
+    const vids=t.videos.map(v=>IG?{...v,id:v.code}:v).filter(v=>filter!=='saved'||saved[v.id]);n+=vids.length;
+    const w=t.wow==null?'本周新出现':(t.wow>0?'+':'')+t.wow+'%';
+    const pct=t.wow==null?100:Math.max(3,Math.log10(Math.abs(t.wow)+1)/Math.log10(max+1)*100);
+    return `<article class="card" id="${esc(t.id)}"><div>
+      <span class="chip ${esc(t.stage)}">${esc(t.stage)}</span>
+      <h3>${esc(t.name)}</h3>
+      ${IG?`<div class="stats"><span><b>${esc(t.metric)}</b></span></div>`:`<div class="stats"><span><b>${esc(t.creators)}</b> 位创作者 / 7 天</span><span><b>${esc(w)}</b> 周变化</span></div>
+      <div class="wow"><i style="width:${pct}%;background:${(t.wow??1)<0?'var(--mute)':'var(--red)'}"></i></div>`}
+      <dl><dt>格式</dt><dd>${esc(t.format)}</dd><dt>为什么爆</dt><dd>${esc(t.why)}</dd><dt>给客户怎么拍</dt><dd>${esc(t.how)}</dd><dt>适合行业</dt><dd>${esc(t.fit)}</dd></dl>
+      <a class="src" href="${esc(t.src)}">趋势来源 ↗</a></div>
+      <div class="vids">${vids.map(v=>{const u=IG?`https://www.instagram.com/reel/${encodeURIComponent(v.code)}/`:url(v.handle,v.kind,v.id);const canEmbed=PLAYER&&(IG||v.kind==='video');
+        return `<div class="v"><div class="stage${IG?' ig':''}" data-id="${esc(v.id)}">${canEmbed?`<button class="play" data-play="${esc(v.id)}" data-pl="${IG?'ig':'tt'}" aria-label="播放 @${esc(v.handle)}">▶</button>`:`<a class="play" style="display:grid;place-items:center;text-decoration:none" href="${esc(u)}" aria-label="在 TikTok 打开">▶</a>`}</div>
+        <div class="info"><b>${v.handle?'@'+esc(v.handle):(IG?'Instagram Reel':'')}</b><span>${esc(v.views)} 播放${v.kind==='photo'?' · 图片轮播':''}</span>
+        <div class="row"><a href="${esc(u)}">${IG?'Instagram':'TikTok'} ↗</a><button data-save="${esc(v.id)}" class="${saved[v.id]?'on':''}">${saved[v.id]?'已收藏':'收藏'}</button></div></div></div>`}).join('')}</div></article>`}).join('');
+  const fm=IG&&filter==='all'?((D.instagram||{}).formats||[]):[];
+  document.getElementById('cards').innerHTML=(html||'<p>没有符合的条目。</p>')+(fm.length?`<section><h3 style="font-size:24px">本周 Instagram 热门格式</h3><p style="font-size:14px;color:var(--mute)">来源未提供示例 Reels 链接，只列格式与数量。<a href="https://newengen.com/insights/instagram-trends/">New Engen ↗</a></p><ul class="fmts">${fm.map(f=>`<li><b>${esc(f.name)}</b><span>${esc(f.num)}</span><br>${esc(f.how)}</li>`).join('')}</ul></section>`:'');
+  document.getElementById('cnt').textContent=n+' 条视频';
+}
+function render(){bars();cards();if(PLAYER)document.querySelectorAll('[data-play]').forEach(b=>b.click())}
+if(PLAYER&&location.protocol==='file:')document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('mode');if(m)m.textContent+=' 若视频区一直空白：请用 Chrome 打开此文件，或把文件拖到任何网站空间（如 Netlify Drop）后用网址打开——部分浏览器会拦截本地文件里的外站播放器。'});
+document.addEventListener('click',e=>{
+  const pb=e.target.closest('[data-p]');if(pb){history.replaceState(null,'',pb.dataset.p==='ig'?'#instagram':'#tiktok');plat=pb.dataset.p;filter='all';render();return}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
+  const s=e.target.closest('[data-save]');if(s){const id=s.dataset.save;saved[id]=!saved[id];if(!saved[id])delete saved[id];save();if(filter==='saved'){render()}else{s.className=saved[id]?'on':'';s.textContent=saved[id]?'已收藏':'收藏'}return}
+  const p=e.target.closest('[data-play]');if(p){const st=p.parentElement;const fr=document.createElement('iframe');fr.src=p.dataset.pl==='ig'?'https://www.instagram.com/reel/'+encodeURIComponent(p.dataset.play)+'/embed/':'https://www.tiktok.com/player/v1/'+encodeURIComponent(p.dataset.play)+'?controls=1&description=0&music_info=0&rel=0';fr.allow='autoplay; encrypted-media; fullscreen';fr.allowFullscreen=true;st.replaceChildren(fr)}
+});
+function start(d){D=d;head();render()}
+if(window.__DATA__)start(window.__DATA__);
+else fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(start).catch(()=>{document.getElementById('hl').textContent='数据载入失败，请稍后刷新。'});
+}
+</script>
+</body>
+</html>
