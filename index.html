@@ -96,7 +96,7 @@ footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
 
 <script>
 {
-const PLAYER=!!window.__PLAYER__;
+const PLAYER=!!window.__PLAYER__||/\.github\.io$/.test(location.hostname);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=(h,k,id)=>`https://www.tiktok.com/@${encodeURIComponent(h)}/${k==='photo'?'photo':'video'}/${id}`;
 let D,filter='all',saved={},plat=location.hash==='#instagram'?'ig':'tt';
