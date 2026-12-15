@@ -111,7 +111,7 @@ function head(){
   document.getElementById('doc').href=D.doc_url||'#';
   const t=D.trends,fresh=t.filter(x=>x.stage==='Fresh').length,fad=t.filter(x=>x.stage==='Fading').length,vids=t.reduce((a,x)=>a+x.videos.length,0)+((D.instagram||{}).trends||[]).reduce((a,x)=>a+x.videos.length,0);
   document.getElementById('kpis').innerHTML=[[t.length+(((D.instagram||{}).trends||[]).length),'追踪中的格式（TikTok + IG）'],[fresh,'本周新起 Fresh'],[fad,'退潮 Fading'],[vids,'可审看视频']].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
-  document.getElementById('mode').textContent=PLAYER?'播放器模式：每条视频都已载入 TikTok / Instagram 官方播放器，点画面上的 ▶ 播放；上方可切换 TikTok 与 Instagram。':'Claude 页面会拦截 TikTok 和 Instagram 的播放器，所以在这里 ▶ 只能跳转到原视频。要在页面内直接播放，请用放在一般网站上的播放器版（见对话说明）。';
+  document.getElementById('mode').textContent=PLAYER?'TikTok：点视频正中间的 ▶ 就在页面内播放（点作者名、点赞、分享会跳去 TikTok）。Instagram：Instagram 不允许外站直接播放 Reels，这里显示封面预览，点开会去 Instagram 观看。':'Claude 页面会拦截外站播放器，这里只能跳转。要在页面内直接播放，请打开网站版：https://vrenchew.github.io/viral-daily/';
   document.getElementById('top3').innerHTML=D.top3.map(x=>`<li><h3>${esc(x.t)}</h3><p>${esc(x.d)} <a href="${esc(x.src)}">来源</a></p></li>`).join('');
   document.getElementById('others').innerHTML=D.others.map(x=>`<li><span>${esc(x.cat)}</span><a href="${esc(x.src)}">${esc(x.t)}</a></li>`).join('');
 }
@@ -138,7 +138,7 @@ function cards(){
         <div class="info"><b>${v.handle?'@'+esc(v.handle):(IG?'Instagram Reel':'')}</b><span>${esc(v.views)} 播放${v.kind==='photo'?' · 图片轮播':''}</span>
         <div class="row"><a href="${esc(u)}">${IG?'Instagram':'TikTok'} ↗</a><button data-save="${esc(v.id)}" class="${saved[v.id]?'on':''}">${saved[v.id]?'已收藏':'收藏'}</button></div></div></div>`}).join('')}</div></article>`}).join('');
   const fm=IG&&filter==='all'?((D.instagram||{}).formats||[]):[];
-  document.getElementById('cards').innerHTML=(html||'<p>没有符合的条目。</p>')+(fm.length?`<section><h3 style="font-size:24px">本周 Instagram 热门格式</h3><p style="font-size:14px;color:var(--mute)">来源未提供示例 Reels 链接，只列格式与数量。<a href="https://newengen.com/insights/instagram-trends/">New Engen ↗</a></p><ul class="fmts">${fm.map(f=>`<li><b>${esc(f.name)}</b><span>${esc(f.num)}</span><br>${esc(f.how)}</li>`).join('')}</ul></section>`:'');
+  document.getElementById('cards').innerHTML=`<p style="margin:0;font-size:14px;color:var(--mute)">${IG?'Instagram 限制：Reels 只能显示预览，点开在 Instagram 观看。':'点视频中间的 ▶ 在页面内播放。'}</p>`+(html||'<p>没有符合的条目。</p>')+(fm.length?`<section><h3 style="font-size:24px">本周 Instagram 热门格式</h3><p style="font-size:14px;color:var(--mute)">来源未提供示例 Reels 链接，只列格式与数量。<a href="https://newengen.com/insights/instagram-trends/">New Engen ↗</a></p><ul class="fmts">${fm.map(f=>`<li><b>${esc(f.name)}</b><span>${esc(f.num)}</span><br>${esc(f.how)}</li>`).join('')}</ul></section>`:'');
   document.getElementById('cnt').textContent=n+' 条视频';
 }
 function render(){bars();cards();if(PLAYER)document.querySelectorAll('[data-play]').forEach(b=>b.click())}
