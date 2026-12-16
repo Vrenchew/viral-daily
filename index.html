@@ -144,8 +144,8 @@ function cards(){
       <a class="src" href="${esc(t.src)}">趋势来源 ↗</a></div>
       <div class="vids">${vids.map(v=>{const u=IG?`https://www.instagram.com/reel/${encodeURIComponent(v.code)}/`:url(v.handle,v.kind,v.id);const canEmbed=PLAYER;
         return `<div class="v"><div class="stage${IG?' ig':''}" data-id="${esc(v.id)}">${canEmbed?`<button class="play" data-play="${esc(v.id)}" data-pl="${IG?'ig':'tt'}" data-kind="${esc(v.kind||'video')}" aria-label="播放 @${esc(v.handle)}">▶</button>`:`<a class="play" style="display:grid;place-items:center;text-decoration:none" href="${esc(u)}" aria-label="在 TikTok 打开">▶</a>`}</div>
-        <div class="info"><b>${v.handle?'@'+esc(v.handle):(IG?'Instagram Reel':'')}</b><span>${esc(v.views)} 播放${v.kind==='photo'?' · 图片轮播（右边箭头翻页）':''}</span>
-        <div class="row"><a class="out" href="${esc(u)}">${IG?'去 Instagram':'去 TikTok 看原帖'} ↗</a><button data-save="${esc(v.id)}" class="${saved[v.id]?'on':''}">${saved[v.id]?'已收藏':'收藏'}</button></div></div></div>`}).join('')}</div></article>`}).join('');
+        <div class="info"><b>${v.handle?'@'+esc(v.handle):(IG?'Instagram Reel':'')}</b><span>${esc(v.views)} 播放${v.kind==='photo'?' · 图片轮播（自动翻页）':''}</span>
+        <div class="row">${IG?`<a class="out" href="${esc(u)}">去 Instagram ↗</a>`:''}<button data-save="${esc(v.id)}" class="${saved[v.id]?'on':''}">${saved[v.id]?'已收藏':'收藏'}</button></div></div></div>`}).join('')}</div></article>`}).join('');
   const fm=IG&&filter==='all'?((D.instagram||{}).formats||[]):[];
   document.getElementById('cards').innerHTML=`<p style="margin:0;font-size:14px;color:var(--mute)">${IG?'Instagram 限制：Reels 只能显示预览，点开在 Instagram 观看。':'点红色 ▶ 在页面内播放，点画面暂停。'}</p>`+(html||'<p>没有符合的条目。</p>')+(fm.length?`<section><h3 style="font-size:24px">本周 Instagram 热门格式</h3><p style="font-size:14px;color:var(--mute)">来源未提供示例 Reels 链接，只列格式与数量。<a href="https://newengen.com/insights/instagram-trends/">New Engen ↗</a></p><ul class="fmts">${fm.map(f=>`<li><b>${esc(f.name)}</b><span>${esc(f.num)}</span><br>${esc(f.how)}</li>`).join('')}</ul></section>`:'');
   document.getElementById('cnt').textContent=n+' 条视频';
@@ -178,12 +178,12 @@ document.addEventListener('click',e=>{
   const sh=e.target.closest('.shield');if(sh){const fr=sh.parentElement.querySelector('iframe');const st=TT.get(fr);if(st){if(st.playing){send(fr,'pause')}else{pauseOthers(fr);send(fr,'play');send(fr,'unMute');st.muted=false}}return}
   const p=e.target.closest('[data-play]');if(p){const box=p.parentElement;const fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media; fullscreen';fr.allowFullscreen=true;
     if(p.dataset.pl==='ig'){fr.src='https://www.instagram.com/reel/'+encodeURIComponent(p.dataset.play)+'/embed/';box.replaceChildren(fr);return}
-    fr.src='https://www.tiktok.com/player/v1/'+encodeURIComponent(p.dataset.play)+'?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&description=0&music_info=0&rel=0&native_context_menu=0&closed_caption=0';
-    const s=document.createElement('div');const photo=p.dataset.kind==='photo';s.className='shield'+(photo?' ph':'');s.title=photo?'图片轮播：右边箭头看下一张，点画面暂停 / 播放音乐':'点一下暂停 / 播放';
+    fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');fr.src='https://www.tiktok.com/player/v1/'+encodeURIComponent(p.dataset.play)+'?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&description=0&music_info=0&rel=0&native_context_menu=0&closed_caption=0';
+    const s=document.createElement('div');const photo=p.dataset.kind==='photo';s.className='shield';s.title=photo?'图片轮播会自动翻页，点画面暂停 / 播放':'点一下暂停 / 播放';
     const c=document.createElement('div');c.className='ctl';c.innerHTML='<button data-ctl="pp" aria-label="播放 / 暂停">▶</button><button data-ctl="mu" aria-label="声音">🔊</button><div class="bar" data-ctl="bar"><i></i></div><span class="t">0:00 / 0:00</span><button data-ctl="fs" aria-label="全屏">⛶</button>';
-    const fl=document.createElement('div');fl.className='fail';fl.hidden=true;fl.innerHTML='这个浏览器不让 TikTok 在网页里播放。<br>请用电脑上的 Chrome 打开本页，或点下方「TikTok ↗」。';
+    const fl=document.createElement('div');fl.className='fail';fl.hidden=true;fl.innerHTML='这个浏览器暂时播不了这条视频。<br>请刷新页面再试，或换用电脑上的 Chrome。';
     const st={playing:null,muted:false,dur:0,shield:s,pp:c.children[0],mu:c.children[1],bar:c.querySelector('.bar i'),t:c.querySelector('.t'),fail:fl,alive:false};
-    TT.set(fr,st);pauseOthers(fr);box.replaceChildren(fr,s,c,fl);if(photo){const a=document.createElement('div');a.className='sh2 a';const b=document.createElement('div');b.className='sh2 b';box.append(a,b)}
+    TT.set(fr,st);pauseOthers(fr);box.replaceChildren(fr,s,c,fl)
     setTimeout(()=>{if(!st.alive)fl.hidden=false},9000)}
 });
 function start(d){D=d;head();render()}
