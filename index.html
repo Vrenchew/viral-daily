@@ -81,12 +81,14 @@ dl{margin:0;font-size:15px}dt{font-weight:700;margin-top:8px}dd{margin:2px 0 0}
 .v .ctl .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;cursor:pointer}.v .ctl .bar i{display:block;height:100%;width:0;background:var(--red)}
 .v .ctl .t{min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
 .v .fail{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:16px;text-align:center;background:rgba(0,0,0,.8);color:#fff;font-size:14px}.v .fail a{color:#fff}.v .fail[hidden]{display:none}
-.v .shield.paused{background:rgba(0,0,0,.55)}.v .shield.paused::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px}
+.v .shield.paused{background:rgba(0,0,0,.55)}
+.v .shield.ph{right:60px}.v .sh2{position:absolute;right:0;width:60px;z-index:2;background:transparent}.v .sh2.a{top:0;height:40%}.v .sh2.b{bottom:0;height:40%}.v .shield.paused::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px}
 .v .play{width:72px;height:72px;border-radius:50%;background:var(--red);color:#fff;border:0;font-size:26px}
 .v .info{padding:10px 12px;font-size:14px;display:grid;gap:6px}
 .v .info b{font-size:16px}
 .v .row{display:flex;gap:6px;flex-wrap:wrap}
 .v .row a,.v .row button{flex:1;min-height:40px;display:grid;place-items:center;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.v .row a.out{flex:none;border:0;min-height:auto;font-size:12px;color:var(--mute);text-decoration:underline;padding:0 4px}
 .v .row .on{background:var(--slate);color:#fff;border-color:var(--slate)}
 .src{font-size:14px;margin-top:10px;display:inline-block}
 </style>
@@ -99,7 +101,7 @@ dl{margin:0;font-size:15px}dt{font-weight:700;margin-top:8px}dd{margin:2px 0 0}
 footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
 </style>
 <section class="more"><div class="wrap"><h2>新闻、广告与热搜 · 来源</h2><ul id="others"></ul></div></section>
-<footer class="wrap">视频均为原作者在 TikTok / Instagram 上的公开内容，只链接或用 TikTok 官方播放器播放，不下载、不转载。每天马来西亚时间早上约 9:50 自动更新。</footer>
+<footer class="wrap">视频均为原作者在 TikTok / Instagram 上的公开内容，只链接或用 TikTok 官方播放器播放，不下载、不转载。每天马来西亚时间早上约 8:00 自动更新。</footer>
 
 <script>
 {
@@ -140,10 +142,10 @@ function cards(){
       <div class="wow"><i style="width:${pct}%;background:${(t.wow??1)<0?'var(--mute)':'var(--red)'}"></i></div>`}
       <dl><dt>格式</dt><dd>${esc(t.format)}</dd><dt>为什么爆</dt><dd>${esc(t.why)}</dd><dt>给客户怎么拍</dt><dd>${esc(t.how)}</dd><dt>适合行业</dt><dd>${esc(t.fit)}</dd></dl>
       <a class="src" href="${esc(t.src)}">趋势来源 ↗</a></div>
-      <div class="vids">${vids.map(v=>{const u=IG?`https://www.instagram.com/reel/${encodeURIComponent(v.code)}/`:url(v.handle,v.kind,v.id);const canEmbed=PLAYER&&(IG||v.kind==='video');
-        return `<div class="v"><div class="stage${IG?' ig':''}" data-id="${esc(v.id)}">${canEmbed?`<button class="play" data-play="${esc(v.id)}" data-pl="${IG?'ig':'tt'}" aria-label="播放 @${esc(v.handle)}">▶</button>`:`<a class="play" style="display:grid;place-items:center;text-decoration:none" href="${esc(u)}" aria-label="在 TikTok 打开">▶</a>`}</div>
-        <div class="info"><b>${v.handle?'@'+esc(v.handle):(IG?'Instagram Reel':'')}</b><span>${esc(v.views)} 播放${v.kind==='photo'?' · 图片轮播':''}</span>
-        <div class="row"><a href="${esc(u)}">${IG?'Instagram':'TikTok'} ↗</a><button data-save="${esc(v.id)}" class="${saved[v.id]?'on':''}">${saved[v.id]?'已收藏':'收藏'}</button></div></div></div>`}).join('')}</div></article>`}).join('');
+      <div class="vids">${vids.map(v=>{const u=IG?`https://www.instagram.com/reel/${encodeURIComponent(v.code)}/`:url(v.handle,v.kind,v.id);const canEmbed=PLAYER;
+        return `<div class="v"><div class="stage${IG?' ig':''}" data-id="${esc(v.id)}">${canEmbed?`<button class="play" data-play="${esc(v.id)}" data-pl="${IG?'ig':'tt'}" data-kind="${esc(v.kind||'video')}" aria-label="播放 @${esc(v.handle)}">▶</button>`:`<a class="play" style="display:grid;place-items:center;text-decoration:none" href="${esc(u)}" aria-label="在 TikTok 打开">▶</a>`}</div>
+        <div class="info"><b>${v.handle?'@'+esc(v.handle):(IG?'Instagram Reel':'')}</b><span>${esc(v.views)} 播放${v.kind==='photo'?' · 图片轮播（右边箭头翻页）':''}</span>
+        <div class="row"><a class="out" href="${esc(u)}">${IG?'去 Instagram':'去 TikTok 看原帖'} ↗</a><button data-save="${esc(v.id)}" class="${saved[v.id]?'on':''}">${saved[v.id]?'已收藏':'收藏'}</button></div></div></div>`}).join('')}</div></article>`}).join('');
   const fm=IG&&filter==='all'?((D.instagram||{}).formats||[]):[];
   document.getElementById('cards').innerHTML=`<p style="margin:0;font-size:14px;color:var(--mute)">${IG?'Instagram 限制：Reels 只能显示预览，点开在 Instagram 观看。':'点红色 ▶ 在页面内播放，点画面暂停。'}</p>`+(html||'<p>没有符合的条目。</p>')+(fm.length?`<section><h3 style="font-size:24px">本周 Instagram 热门格式</h3><p style="font-size:14px;color:var(--mute)">来源未提供示例 Reels 链接，只列格式与数量。<a href="https://newengen.com/insights/instagram-trends/">New Engen ↗</a></p><ul class="fmts">${fm.map(f=>`<li><b>${esc(f.name)}</b><span>${esc(f.num)}</span><br>${esc(f.how)}</li>`).join('')}</ul></section>`:'');
   document.getElementById('cnt').textContent=n+' 条视频';
@@ -177,11 +179,11 @@ document.addEventListener('click',e=>{
   const p=e.target.closest('[data-play]');if(p){const box=p.parentElement;const fr=document.createElement('iframe');fr.allow='autoplay; encrypted-media; fullscreen';fr.allowFullscreen=true;
     if(p.dataset.pl==='ig'){fr.src='https://www.instagram.com/reel/'+encodeURIComponent(p.dataset.play)+'/embed/';box.replaceChildren(fr);return}
     fr.src='https://www.tiktok.com/player/v1/'+encodeURIComponent(p.dataset.play)+'?autoplay=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&description=0&music_info=0&rel=0&native_context_menu=0&closed_caption=0';
-    const s=document.createElement('div');s.className='shield';s.title='点一下暂停 / 播放';
+    const s=document.createElement('div');const photo=p.dataset.kind==='photo';s.className='shield'+(photo?' ph':'');s.title=photo?'图片轮播：右边箭头看下一张，点画面暂停 / 播放音乐':'点一下暂停 / 播放';
     const c=document.createElement('div');c.className='ctl';c.innerHTML='<button data-ctl="pp" aria-label="播放 / 暂停">▶</button><button data-ctl="mu" aria-label="声音">🔊</button><div class="bar" data-ctl="bar"><i></i></div><span class="t">0:00 / 0:00</span><button data-ctl="fs" aria-label="全屏">⛶</button>';
     const fl=document.createElement('div');fl.className='fail';fl.hidden=true;fl.innerHTML='这个浏览器不让 TikTok 在网页里播放。<br>请用电脑上的 Chrome 打开本页，或点下方「TikTok ↗」。';
     const st={playing:null,muted:false,dur:0,shield:s,pp:c.children[0],mu:c.children[1],bar:c.querySelector('.bar i'),t:c.querySelector('.t'),fail:fl,alive:false};
-    TT.set(fr,st);pauseOthers(fr);box.replaceChildren(fr,s,c,fl);
+    TT.set(fr,st);pauseOthers(fr);box.replaceChildren(fr,s,c,fl);if(photo){const a=document.createElement('div');a.className='sh2 a';const b=document.createElement('div');b.className='sh2 b';box.append(a,b)}
     setTimeout(()=>{if(!st.alive)fl.hidden=false},9000)}
 });
 function start(d){D=d;head();render()}
