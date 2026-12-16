@@ -47,8 +47,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offs
 .top3 li{counter-increment:n;border-top:2px solid var(--ink);padding-top:10px}
 .top3 li::before{content:counter(n);font:600 28px/1 "Source Serif 4",serif;color:var(--red);margin-right:8px}
 .top3 h3{display:inline;font-size:19px}.top3 p{margin:6px 0 0;font-size:15px}
+.news2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;margin-top:14px}
+.news2 h3.col{font-size:20px;margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.news2 ol{display:block;margin:0;padding:0;list-style:none;counter-reset:n}
+.news2 li{counter-increment:n;border-top:1px solid var(--line,#ddd);padding:12px 0 12px 34px;position:relative}
+.news2 li:first-child{border-top:0}
+.news2 li::before{content:counter(n);position:absolute;left:0;top:10px;font:600 24px/1 "Source Serif 4",serif;color:var(--red);margin:0}
+.news2 h4{margin:0;font-size:17px;line-height:1.35}
+.news2 p{margin:4px 0 0;font-size:14.5px}
+.news2 .use{color:var(--ink);background:#fff3f3;border-left:3px solid var(--red);padding:4px 8px;margin-top:6px}
+.news2 .meta{font-size:12.5px;color:var(--mute);margin-top:4px}
+.news2 .meta a{color:var(--mute)}
 </style>
-<section class="top3"><div class="wrap"><h2>今日 3 大重点</h2><ol id="top3"></ol></div></section>
+<section class="top3"><div class="wrap"><h2>今日重点事件</h2><p id="newsup" style="margin:4px 0 0;font-size:13px;color:var(--mute)"></p><div class="news2"><div><h3 class="col">马来西亚 5 件事</h3><ol id="mytop"></ol></div><div><h3 class="col">国际 5 件事</h3><ol id="wtop"></ol></div></div></div></section>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
@@ -121,7 +132,10 @@ function head(){
   const t=D.trends,fresh=t.filter(x=>x.stage==='Fresh').length,fad=t.filter(x=>x.stage==='Fading').length,vids=t.reduce((a,x)=>a+x.videos.length,0)+((D.instagram||{}).trends||[]).reduce((a,x)=>a+x.videos.length,0);
   document.getElementById('kpis').innerHTML=[[t.length+(((D.instagram||{}).trends||[]).length),'追踪中的格式（TikTok + IG）'],[fresh,'本周新起 Fresh'],[fad,'退潮 Fading'],[vids,'可审看视频']].map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
   document.getElementById('mode').textContent=PLAYER?'TikTok：点红色 ▶ 就在页面内播放；点画面暂停 / 继续，底部是本页自己的控制条（声音、进度、全屏），点视频不会再跳去 TikTok。Instagram：Instagram 不允许外站直接播放 Reels，这里显示封面预览，点开会去 Instagram 观看。':'Claude 页面会拦截外站播放器，这里只能跳转。要在页面内直接播放，请打开网站版：https://vrenchew.github.io/viral-daily/';
-  document.getElementById('top3').innerHTML=D.top3.map(x=>`<li><h3>${esc(x.t)}</h3><p>${esc(x.d)} <a href="${esc(x.src)}">来源</a></p></li>`).join('');
+  const li=x=>`<li><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p>${x.use?`<p class="use"><b>可借势：</b>${esc(x.use)}</p>`:''}<div class="meta">${x.date?esc(x.date)+' · ':''}<a href="${esc(x.src)}">来源 ↗</a></div></li>`;
+  document.getElementById('mytop').innerHTML=(D.my_top||[]).map(li).join('');
+  document.getElementById('wtop').innerHTML=(D.world_top||[]).map(li).join('');
+  document.getElementById('newsup').textContent=D.news_updated?'新闻更新于 '+D.news_updated+'（过去 24–48 小时为主；避开灾难、悲剧与政治争议）':'';
   document.getElementById('others').innerHTML=D.others.map(x=>`<li><span>${esc(x.cat)}</span><a href="${esc(x.src)}">${esc(x.t)}</a></li>`).join('');
 }
 function bars(){
